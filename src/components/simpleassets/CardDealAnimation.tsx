@@ -3,6 +3,7 @@ import { IpfsMedia } from '@/components/simpleassets/IpfsMedia';
 import shuffleSfx from '@/assets/card-shuffle.mp3';
 import landSfx from '@/assets/card-land.mp3';
 import type { SimpleAsset } from '@/hooks/useSimpleAssets';
+import { createLandingSoundPlayer } from '@/lib/dealResources';
 
 interface CardDealAnimationProps {
   cards: SimpleAsset[];
@@ -73,6 +74,7 @@ function nextLayoutFrame(): Promise<void> {
 
 export function CardDealAnimation({ cards, gridCellRefs, onCardDealt, onComplete }: CardDealAnimationProps) {
   const shuffleAudioRef = useRef<HTMLAudioElement | null>(null);
+  const landingSoundRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const shuffleAudio = new Audio(shuffleSfx);
@@ -316,9 +318,8 @@ export function CardDealAnimation({ cards, gridCellRefs, onCardDealt, onComplete
 
       if (phase === 'landed') {
         schedule(() => {
-          const landAudio = new Audio(landSfx);
-          landAudio.volume = 0.5625; // 25% quieter than the original 0.75
-          landAudio.play().catch(() => {});
+          landingSoundRef.current ??= createLandingSoundPlayer(landSfx, 0.5625);
+          landingSoundRef.current();
           onCardDealt(orderedCards[dealIndex].id);
           setFlyTarget(null);
           setDealIndex(i => i + 1);

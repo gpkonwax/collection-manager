@@ -39,6 +39,7 @@ import { preloadRevealImage } from '@/lib/revealImageSources';
 import { loadPinnedManifest } from '@/lib/remoteMirror';
 import { recordFreshMints, getFreshMintIds } from '@/lib/freshMints';
 import { setCollectionPreloadProvider } from '@/lib/collectionPreload';
+import { warmUniqueDealImages } from '@/lib/dealResources';
 
 /**
  * Preload one image URL mirror-first: local ZIP → configured mirrors (raced
@@ -61,11 +62,11 @@ async function preloadImageThroughGateways(originalUrl: string | null | undefine
 }
 
 async function warmDealImagesWithoutBlocking(cards: SimpleAsset[], maxWaitMs = 6000): Promise<void> {
-  if (cards.length === 0) return;
-  await Promise.race([
-    Promise.allSettled(cards.map((asset) => preloadImageThroughGateways(asset.image, 3000))),
-    new Promise<void>((resolve) => setTimeout(resolve, maxWaitMs)),
-  ]);
+  await warmUniqueDealImages(
+    cards.map((asset) => asset.image),
+    (url) => preloadImageThroughGateways(url, 3000),
+    maxWaitMs,
+  );
 }
 import { useWaxTransaction } from '@/hooks/useWaxTransaction';
 import { TransactionSuccessDialog } from '@/components/wallet/TransactionSuccessDialog';
