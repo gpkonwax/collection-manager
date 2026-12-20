@@ -1,8 +1,14 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-02T09:43:51.452Z",
-  "count": 503831,
+  "generatedAt": "2026-12-20T05:39:18.103Z",
+  "count": 503836,
   "shardCount": 1000,
+  "bridgedCursors": {
+    "series1": "1100003538633",
+    "series2": "1100003538406",
+    "exotic": "1100003538704"
+  },
+  "saCreateCursor": "2026-12-20T03:31:18.000",
   "shards": {
     "100": {
       "count": 490,
@@ -1745,29 +1751,29 @@
       "sha256": "c0e99c025bf59c5fb790b18a76b2abbcb7ad97382e64b618eace4bf3c022612f"
     },
     "448": {
-      "count": 486,
-      "bytes": 15197,
-      "sha256": "74367e03bdec8a918a9a6d24cb4ecb81112cbfbcecaecf9deecb3e7e6032390e"
+      "count": 487,
+      "bytes": 15227,
+      "sha256": "5c9f19c1cd93668c60168e3e14c4b3ee1b763635008193da9bbdf477ec6a5cf8"
     },
     "449": {
-      "count": 493,
-      "bytes": 15411,
-      "sha256": "d13e9f850c8aa536f98175bf32f87b9e52efb26314d7fcc91c372bac6dd1499e"
+      "count": 494,
+      "bytes": 15441,
+      "sha256": "f156984a73026618c81e7dded5abe4946ea3b6769ce96ef88daca15da9ba8142"
     },
     "450": {
-      "count": 488,
-      "bytes": 15268,
-      "sha256": "041072c986dbfb619bf6e5676206ff733907174cd856a1bcd6b9abfaece493dd"
+      "count": 489,
+      "bytes": 15298,
+      "sha256": "e88d22299d9286d07bcc313377b6b04e204002f03f9a0373693232bad1ff517f"
     },
     "451": {
-      "count": 483,
-      "bytes": 15135,
-      "sha256": "f86d9b72723efc0420953ccf59032e018a2cf93656e82bc74a97e5a60d8a5846"
+      "count": 484,
+      "bytes": 15165,
+      "sha256": "81706e1b4df7a2f07af103b69fc3d84b9acddeea5589c2a6c8c52bd12a114b00"
     },
     "452": {
-      "count": 477,
-      "bytes": 14929,
-      "sha256": "b0b3f7a23df1b17f8391dce1560ad90d69cf8a455d3a0b0c61ea06099c3365c0"
+      "count": 478,
+      "bytes": 14959,
+      "sha256": "14cb1b829fb9d2a77ed1221783004e249718e3560fca25e9378e369adc994d4a"
     },
     "453": {
       "count": 487,
@@ -5004,11 +5010,5 @@
       "bytes": 15265,
       "sha256": "006e0323cd89cbf748a4f8da2ed3c445a9fd983db99b3c942495fb15e36ec444"
     }
-  },
-  "bridgedCursors": {
-    "series1": "1100003538633",
-    "series2": "1100003538406",
-    "exotic": "1100003538704"
-  },
-  "saCreateCursor": "2026-09-30T09:43:51.452Z"
+  }
 }
