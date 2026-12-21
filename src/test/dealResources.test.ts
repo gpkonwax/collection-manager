@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createLandingSoundPlayer, warmUniqueDealImages } from '@/lib/dealResources';
+import { createDealSound, warmUniqueDealImages } from '@/lib/dealResources';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -17,7 +17,7 @@ describe('invisible deal resource optimization', () => {
       play = vi.fn(() => { this.paused = false; return Promise.resolve(); });
       constructor(public src: string) { sounds.push(this); }
     });
-    const play = createLandingSoundPlayer('card-land.mp3', 0.5625);
+    const { play } = createDealSound('card-land.mp3', 0.5625);
     play();
     sounds[0].ended = true;
     sounds[0].currentTime = 2;
@@ -38,13 +38,72 @@ describe('invisible deal resource optimization', () => {
       play = vi.fn(() => Promise.resolve());
       constructor(public src: string) { sounds.push(this); }
     });
-    const play = createLandingSoundPlayer('card-land.mp3', 0.5625);
+    const { play } = createDealSound('card-land.mp3', 0.5625);
     play();
     sounds[0].currentTime = 0.25;
     play();
     expect(sounds).toHaveLength(2);
     expect(sounds[0].currentTime).toBe(0.25);
     expect(sounds[1].play).toHaveBeenCalledOnce();
+  });
+
+  describe('priming during the click', () => {
+    function stubAudio() {
+      const sounds: any[] = [];
+      vi.stubGlobal('Audio', class {
+        ended = false;
+        paused = true;
+        muted = false;
+        currentTime = 0;
+        volume = 1;
+        play = vi.fn(() => { this.paused = false; return Promise.resolve(); });
+        pause = vi.fn(() => { this.paused = true; });
+        constructor(public src: string) { sounds.push(this); }
+      });
+      return sounds;
+    }
+
+    it('unlocks sounds silently and later plays those same sounds audibly', async () => {
+      const sounds = stubAudio();
+      const sound = createDealSound('card-land.mp3', 0.5625);
+      sound.prime(3);
+      expect(sounds).toHaveLength(3);
+      expect(sounds.every((audio) => audio.muted)).toBe(true);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(sounds.every((audio) => audio.paused && !audio.muted)).toBe(true);
+
+      const played = sound.play();
+      expect(sounds).toHaveLength(3);
+      expect(played).toBe(sounds[0]);
+      expect(played.muted).toBe(false);
+      expect(played.volume).toBe(0.5625);
+      expect(played.paused).toBe(false);
+    });
+
+    it('never silences or stops a deal that starts before priming settles', async () => {
+      const sounds = stubAudio();
+      const sound = createDealSound('card-shuffle.mp3', 1);
+      sound.prime(1);
+      const played = sound.play();
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(sounds).toHaveLength(1);
+      expect(played.muted).toBe(false);
+      expect(played.paused).toBe(false);
+      expect(played.pause).not.toHaveBeenCalled();
+    });
+
+    it('leaves a sound that is still playing audibly untouched', async () => {
+      const sounds = stubAudio();
+      const sound = createDealSound('card-land.mp3', 0.5625);
+      sound.play();
+      sound.prime(1);
+      await Promise.resolve();
+      await Promise.resolve();
+      expect(sounds[0].muted).toBe(false);
+      expect(sounds[0].pause).not.toHaveBeenCalled();
+    });
   });
 
   it('loads repeated artwork once while starting every unique source immediately', async () => {

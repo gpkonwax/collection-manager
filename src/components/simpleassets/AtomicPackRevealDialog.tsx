@@ -11,6 +11,7 @@ import { Session } from '@wharfkit/session';
 import { closeWharfkitModals, getTransactPlugins } from '@/lib/wharfKit';
 import { getCachedTemplate, setCachedTemplate } from '@/lib/templateCache';
 import { usePackRevealAudio } from '@/hooks/usePackRevealAudio';
+import { primeDealAudio } from '@/lib/dealAudio';
 import { findRandnotifyForPack } from '@/lib/stuckPackDetect';
 import { findPoolDelivery } from '@/lib/poolPackDelivery';
 import { recordStuckPack, buildStuckPackReportText } from '@/lib/stuckPackStorage';
@@ -471,6 +472,8 @@ export function AtomicPackRevealDialog({
   }, [phase, onOpenChange]);
 
   const handleCollect = useCallback(async () => {
+    // Must run inside the click: a real deal starts long after it.
+    primeDealAudio();
     // Demo mode: just close and trigger callback
     if (isDemo) {
       setPhase('done');

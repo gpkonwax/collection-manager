@@ -19,6 +19,7 @@ import {
 import { Session } from '@wharfkit/session';
 import { closeWharfkitModals, getTransactPlugins } from '@/lib/wharfKit';
 import { usePackRevealAudio } from '@/hooks/usePackRevealAudio';
+import { primeDealAudio } from '@/lib/dealAudio';
 import { normalizeGpkVariant } from '@/lib/gpkVariant';
 import type { RevealResult } from '@/lib/packReveal';
 import { startCollectionPreload, categoryForSaPack } from '@/lib/collectionPreload';
@@ -585,6 +586,8 @@ export function PackRevealDialog({
   }, [phase, revealedCount, newCards.length, pendingRowIds, demoCards]);
 
   const handleCollect = useCallback(async () => {
+    // Must run inside the click: a real deal starts long after it.
+    primeDealAudio();
     if (isDemo) {
       setPhase('done');
       onOpenChange(false);

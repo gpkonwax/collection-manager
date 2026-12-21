@@ -1,9 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { IpfsMedia } from '@/components/simpleassets/IpfsMedia';
-import shuffleSfx from '@/assets/card-shuffle.mp3';
-import landSfx from '@/assets/card-land.mp3';
 import type { SimpleAsset } from '@/hooks/useSimpleAssets';
-import { createLandingSoundPlayer } from '@/lib/dealResources';
+import { landingSound, shuffleSound } from '@/lib/dealAudio';
 
 interface CardDealAnimationProps {
   cards: SimpleAsset[];
@@ -74,12 +72,10 @@ function nextLayoutFrame(): Promise<void> {
 
 export function CardDealAnimation({ cards, gridCellRefs, onCardDealt, onComplete }: CardDealAnimationProps) {
   const shuffleAudioRef = useRef<HTMLAudioElement | null>(null);
-  const landingSoundRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    const shuffleAudio = new Audio(shuffleSfx);
+    const shuffleAudio = shuffleSound.play();
     shuffleAudioRef.current = shuffleAudio;
-    shuffleAudio.play().catch(() => {});
 
     return () => {
       shuffleAudio.pause();
@@ -318,8 +314,7 @@ export function CardDealAnimation({ cards, gridCellRefs, onCardDealt, onComplete
 
       if (phase === 'landed') {
         schedule(() => {
-          landingSoundRef.current ??= createLandingSoundPlayer(landSfx, 0.5625);
-          landingSoundRef.current();
+          landingSound.play();
           onCardDealt(orderedCards[dealIndex].id);
           setFlyTarget(null);
           setDealIndex(i => i + 1);
