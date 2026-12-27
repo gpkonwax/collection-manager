@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T06:19:29.134Z",
-  "count": 628322,
+  "generatedAt": "2026-12-27T06:36:17.395Z",
+  "count": 628323,
   "shardCount": 1000,
   "cursors": {
     "sa": {
@@ -22,7 +22,7 @@
       "bernventures": "1099962681162"
     },
     "bridged": {
-      "series1": "1100003538633",
+      "series1": "1100006604011",
       "series2": "1100003538406",
       "exotic": "1100003538704"
     }
@@ -4584,9 +4584,9 @@
       "sha256": "655e1b6e910cec156237a645f9008ee80acbf32952e20aa1a0554ab7838eb32a"
     },
     "010": {
-      "count": 616,
-      "bytes": 45882,
-      "sha256": "4f13411badd8b712664a348424d6f6ec1e50b2de1654cb7d837accc8aed3dcbe"
+      "count": 617,
+      "bytes": 45919,
+      "sha256": "8f4535d823472ee4aaf9ae6fbe4f36c3062cf2df867b85be1b78609a4c6e3d00"
     },
     "011": {
       "count": 601,
